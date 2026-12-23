@@ -1,3 +1,3 @@
-36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a  ROBOPlay-JiYue01-0.4.6-roboplay01.3.apk
-75450fd900bdf8dec409a97d9475c9a89a404acc935a5fa125d1d76068e3ca83  update-manifest.json
-80c6950560e396e94eef0e33d8f73324b65a031187c25174fc9af926ce5c9b5c  ROBOPlay-JiYue01-0.4.6-roboplay01.3-adapter-source.zip
+6ef8c64be9372b25900299eb3160f113bb4b21e880398e162a47701abff17138  ROBOPlay-JiYue01-0.4.6-roboplay01.4.apk
+54b11629e025ca620838b1f0c1620efc0782e0687bf528808fb49d43c7d044ca  update-manifest.json
+f06cb6b9dc9430a30c9f313db3d491fba537c141efa1da25d3142065885f30e8  ROBOPlay-JiYue01-0.4.6-roboplay01.4-adapter-source.zip

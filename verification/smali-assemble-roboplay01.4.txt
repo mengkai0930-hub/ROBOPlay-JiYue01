@@ -1,0 +1,4 @@
+smali 3.0.9 assemble -a 24 exit code: 0
+Note: smali output emission order may vary between runs; release artifact is the core DEX embedded in the final bundle/APK.
+Final embedded core dex bytes: 4490372
+Final embedded core dex sha256: c6d26ed3711ca0b86fae5ce0d4ab8587a773618f65854f37b582f8e0acc92c28

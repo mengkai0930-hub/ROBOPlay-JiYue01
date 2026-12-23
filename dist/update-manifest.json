@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "product": "ROBOPlay",
   "packageName": "com.zkplay.zcar",
-  "versionName": "0.4.6-roboplay01.3",
-  "versionCode": 46004,
-  "apkName": "ROBOPlay-JiYue01-0.4.6-roboplay01.3.apk",
-  "apkSize": 12015636,
-  "apkSha256": "36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a",
+  "versionName": "0.4.6-roboplay01.4",
+  "versionCode": 46005,
+  "apkName": "ROBOPlay-JiYue01-0.4.6-roboplay01.4.apk",
+  "apkSize": 11720641,
+  "apkSha256": "6ef8c64be9372b25900299eb3160f113bb4b21e880398e162a47701abff17138",
   "sha256SumsName": "SHA256SUMS.txt",
   "sourceRepository": "mengkai0930-hub/ROBOPlay-JiYue01",
   "channel": "stable",
   "upstreamBaseline": "ZkPlay 0.4.6 (1307) com.zkplay.zcar",
   "companionSdk": "Simo Companion SDK 1.0.0 (official operator-supplied jar, protocol 1, Adapter-only capabilities=0)",
-  "notes": "ROBOPlay roboplay01.3: rebuild with supplied official SDK 1.0.0 jar; deterministic Adapter-only registration on app launch and Host cold start. Manual SAFE update only."
+  "notes": "ROBOPlay roboplay01.4: visible Zeekr/极氪 brand labels localized to JiYue/极越 across UI, OEM label default with legacy-pref migration, core diagnostics; removed unused Zeekr-001 artwork. Manual SAFE update only."
 }
