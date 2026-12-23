@@ -1,52 +1,52 @@
 {
-  "verified_at_unix": 1798025887,
-  "public_api": "https://api.github.com/repos/mengkai0930-hub/ROBOPlay-JiYue01/releases/tags/v0.4.6-roboplay01.2",
+  "verified_at_unix": 1798027906,
+  "public_api": "https://api.github.com/repos/mengkai0930-hub/ROBOPlay-JiYue01/releases/tags/v0.4.6-roboplay01.3",
   "http_status": 200,
-  "html_url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/tag/v0.4.6-roboplay01.2",
-  "tag_name": "v0.4.6-roboplay01.2",
+  "html_url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/tag/v0.4.6-roboplay01.3",
+  "tag_name": "v0.4.6-roboplay01.3",
   "draft": false,
   "prerelease": false,
   "authenticated_download": false,
   "assets": [
     {
-      "name": "ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk",
-      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.2/ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk",
+      "name": "ROBOPlay-JiYue01-0.4.6-roboplay01.3.apk",
+      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.3/ROBOPlay-JiYue01-0.4.6-roboplay01.3.apk",
       "http_status": 200,
-      "bytes": 12044507,
-      "sha256_remote": "397159cf94899d00cf4e9c91df247c935be5ce6581e632e2e5c05d7184554f6a",
-      "sha256_local": "397159cf94899d00cf4e9c91df247c935be5ce6581e632e2e5c05d7184554f6a",
+      "bytes": 12015636,
+      "sha256_remote": "36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a",
+      "sha256_local": "36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a",
       "matches": true,
-      "github_digest": "sha256:397159cf94899d00cf4e9c91df247c935be5ce6581e632e2e5c05d7184554f6a"
+      "github_digest": "sha256:36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a"
     },
     {
       "name": "SHA256SUMS.txt",
-      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.2/SHA256SUMS.txt",
+      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.3/SHA256SUMS.txt",
       "http_status": 200,
       "bytes": 314,
-      "sha256_remote": "c88a1561465466f9466add38889af0098b8033689c22e2c2a946b74f39320d50",
-      "sha256_local": "c88a1561465466f9466add38889af0098b8033689c22e2c2a946b74f39320d50",
+      "sha256_remote": "f97187a051b13dca42aab33eff0db104c64a4404eced201a0812808afa1aa030",
+      "sha256_local": "f97187a051b13dca42aab33eff0db104c64a4404eced201a0812808afa1aa030",
       "matches": true,
-      "github_digest": "sha256:c88a1561465466f9466add38889af0098b8033689c22e2c2a946b74f39320d50"
+      "github_digest": "sha256:f97187a051b13dca42aab33eff0db104c64a4404eced201a0812808afa1aa030"
     },
     {
       "name": "update-manifest.json",
-      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.2/update-manifest.json",
+      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.3/update-manifest.json",
       "http_status": 200,
-      "bytes": 669,
-      "sha256_remote": "4f9fc79531295edc6e703b8def7c2e740460c4ff9fde7bc0280b716137137dcb",
-      "sha256_local": "4f9fc79531295edc6e703b8def7c2e740460c4ff9fde7bc0280b716137137dcb",
+      "bytes": 810,
+      "sha256_remote": "75450fd900bdf8dec409a97d9475c9a89a404acc935a5fa125d1d76068e3ca83",
+      "sha256_local": "75450fd900bdf8dec409a97d9475c9a89a404acc935a5fa125d1d76068e3ca83",
       "matches": true,
-      "github_digest": "sha256:4f9fc79531295edc6e703b8def7c2e740460c4ff9fde7bc0280b716137137dcb"
+      "github_digest": "sha256:75450fd900bdf8dec409a97d9475c9a89a404acc935a5fa125d1d76068e3ca83"
     },
     {
-      "name": "ROBOPlay-JiYue01-0.4.6-roboplay01.2-adapter-source.zip",
-      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.2/ROBOPlay-JiYue01-0.4.6-roboplay01.2-adapter-source.zip",
+      "name": "ROBOPlay-JiYue01-0.4.6-roboplay01.3-adapter-source.zip",
+      "url": "https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/download/v0.4.6-roboplay01.3/ROBOPlay-JiYue01-0.4.6-roboplay01.3-adapter-source.zip",
       "http_status": 200,
-      "bytes": 10971316,
-      "sha256_remote": "96407512a8145624e47402283880e7340e9bab0e8139c9dbe0cb648166d66aa2",
-      "sha256_local": "96407512a8145624e47402283880e7340e9bab0e8139c9dbe0cb648166d66aa2",
+      "bytes": 10967556,
+      "sha256_remote": "80c6950560e396e94eef0e33d8f73324b65a031187c25174fc9af926ce5c9b5c",
+      "sha256_local": "80c6950560e396e94eef0e33d8f73324b65a031187c25174fc9af926ce5c9b5c",
       "matches": true,
-      "github_digest": "sha256:96407512a8145624e47402283880e7340e9bab0e8139c9dbe0cb648166d66aa2"
+      "github_digest": "sha256:80c6950560e396e94eef0e33d8f73324b65a031187c25174fc9af926ce5c9b5c"
     }
   ],
   "ok": true
