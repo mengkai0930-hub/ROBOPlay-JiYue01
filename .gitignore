@@ -1,0 +1,10 @@
+# Private signing material, local reverse-engineering/build scratch and legacy outputs are never published.
+signing/
+build/
+analysis/
+apktool-base/
+apktool-framework/
+public-src/
+__pycache__/
+*.pyc
+*.idsig

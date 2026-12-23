@@ -1,0 +1,3 @@
+5ab8e73f52e59a9ee8c6d9f88a057087887e775e5ffcef700f0460db411bccb6  ROBOPlay-JiYue01-0.4.6-roboplay01.1.apk
+2c452cd14a6131bacc05ee1996dc33f2727411cc30cb1ebf3baa2cc51a88652f  update-manifest.json
+b91bdb850776417e432b2dbf269554ff00f68fa5747c316eb5f634ecb5439a8b  ROBOPlay-JiYue01-0.4.6-roboplay01.1-adapter-source.zip
