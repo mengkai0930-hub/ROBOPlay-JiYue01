@@ -59,6 +59,21 @@ public final class AdaptationCoreSelfTest {
         check(RoboPalette.contrast(RoboPalette.WARN, RoboPalette.STATUS_BG) >= 7.0, "warning status text readable");
         check(RoboPalette.contrast(RoboPalette.ERR, RoboPalette.STATUS_BG) >= 4.5, "error status text readable");
         check(Math.abs(RoboPalette.contrast(RoboPalette.TEXT, RoboPalette.BG) - RoboPalette.contrast(RoboPalette.BG, RoboPalette.TEXT)) < 1e-9, "contrast ratio order independent");
+
+        // Real-car 46005 regression: the update centre must fit the ACTUAL granted window.
+        // 45 px = 30 dp at density 1.5; 1980 px = capped 1320 dp column at that density.
+        final int padBase = 45, columnMax = 1980;
+        check(ResponsiveLayout.outerPadding(0, padBase, columnMax) == padBase, "pre-layout window keeps base padding");
+        check(ResponsiveLayout.outerPadding(-100, padBase, columnMax) == padBase, "invalid window width keeps base padding");
+        check(ResponsiveLayout.outerPadding(720, padBase, columnMax) == padBase, "narrow granted window clipped to reachable padding");
+        check(ResponsiveLayout.contentWidth(720, padBase) == 630, "narrow granted window leaves positive reachable content for all buttons");
+        check(ResponsiveLayout.outerPadding(2160, padBase, columnMax) == 90 && ResponsiveLayout.contentWidth(2160, 90) == 1980, "single-screen width gets centered bounded column");
+        check(ResponsiveLayout.outerPadding(4320, padBase, columnMax) == 1170 && ResponsiveLayout.contentWidth(4320, 1170) == 1980, "wide canvas uses symmetric outer margins instead of stretching");
+        check(ResponsiveLayout.outerPadding(6480, padBase, columnMax) == 2250 && ResponsiveLayout.contentWidth(6480, 2250) == 1980, "6K full canvas keeps bounded column centered");
+        check(ResponsiveLayout.contentWidth(2071, ResponsiveLayout.outerPadding(2071, padBase, columnMax)) <= columnMax, "odd-width rounding never exceeds max column");
+        check(ResponsiveLayout.contentWidth(100, ResponsiveLayout.outerPadding(100, padBase, columnMax)) == 10, "tiny window keeps whatever reachable content remains");
+        check(ResponsiveLayout.contentWidth(80, ResponsiveLayout.outerPadding(80, padBase, columnMax)) == 0, "degenerate window never creates negative content");
+        check(ResponsiveLayout.contentWidth(0, padBase) == 0, "unmeasured window reports zero content");
         System.out.println("ALL PASS: " + passed + " assertions, 0 failures");
     }
 }

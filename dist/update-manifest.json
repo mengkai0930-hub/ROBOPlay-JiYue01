@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "product": "ROBOPlay",
   "packageName": "com.zkplay.zcar",
-  "versionName": "0.4.6-roboplay01.4",
-  "versionCode": 46005,
-  "apkName": "ROBOPlay-JiYue01-0.4.6-roboplay01.4.apk",
+  "versionName": "0.4.6-roboplay01.5",
+  "versionCode": 46006,
+  "apkName": "ROBOPlay-JiYue01-0.4.6-roboplay01.5.apk",
   "apkSize": 11720641,
-  "apkSha256": "6ef8c64be9372b25900299eb3160f113bb4b21e880398e162a47701abff17138",
+  "apkSha256": "5717f94cac79862b20206f3f391da882a5de6ae8047b11dc4ea8b65dd4c83ef4",
   "sha256SumsName": "SHA256SUMS.txt",
   "sourceRepository": "mengkai0930-hub/ROBOPlay-JiYue01",
   "channel": "stable",
   "upstreamBaseline": "ZkPlay 0.4.6 (1307) com.zkplay.zcar",
   "companionSdk": "Simo Companion SDK 1.0.0 (official operator-supplied jar, protocol 1, Adapter-only capabilities=0)",
-  "notes": "ROBOPlay roboplay01.4: visible Zeekr/极氪 brand labels localized to JiYue/极越 across UI, OEM label default with legacy-pref migration, core diagnostics; removed unused Zeekr-001 artwork. Manual SAFE update only."
+  "notes": "ROBOPlay roboplay01.5: rollback forced WindowManager/launch bounds; fit update centre to actual system-granted window and align touch with drawing; real window diagnostics. Same-sign fix for 46005 narrow/misaligned window and dead taps. Manual SAFE update only."
 }

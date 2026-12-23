@@ -2,6 +2,6 @@
 dd65f3d7b2f30f5d8be7040a2016c39d219380f8bd2270abf81db8d65a62c5a9  simo-companion-sdk-1.0.0.jar (103421 bytes)
 1836171a550e63fdd9ec6e9c62a8161f9ea9a68e16fdec690588aa2e0de3ea55  simo-companion-sdk-1.0.0.aar (93546 bytes)
 9ae9f79e86cab9da87c4ef4f1d4181856f498d2a370c93015fe0014b2fbd0db4  ZkPlay 0.4.6.apk (11805050 bytes)
-6ef8c64be9372b25900299eb3160f113bb4b21e880398e162a47701abff17138  ROBOPlay-JiYue01-0.4.6-roboplay01.4.apk (11720641 bytes)
+5717f94cac79862b20206f3f391da882a5de6ae8047b11dc4ea8b65dd4c83ef4  ROBOPlay-JiYue01-0.4.6-roboplay01.5.apk (11720641 bytes)
 c6d26ed3711ca0b86fae5ce0d4ab8587a773618f65854f37b582f8e0acc92c28  zkplay-core-0.4.6-jiyue-brand.dex (4490372 bytes)
 e70f2a28b5bcfa9073a9bf19bd06e6eb642d09cd54c6f0c917a693af414ff887  zkplay-base-jiyue-brand.zkbundle (2094214 bytes)

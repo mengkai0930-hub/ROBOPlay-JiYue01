@@ -142,18 +142,27 @@ public final class JiYueUpdateActivity extends Activity {
         scroll.setFillViewport(true);
         scroll.setClipToPadding(false);
         scroll.setBackgroundColor(COLOR_BG);
-        LinearLayout root = new LinearLayout(this);
+        final LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int padX = dp(30);
-        int padY = dp(24);
-        root.setPadding(padX, padY, padX, padY);
-        int screenWidth = getResources().getDisplayMetrics().widthPixels;
-        int desiredWidth = dp(1320);
-        int minimumWidth = Math.min(dp(320), Math.max(dp(240), screenWidth - dp(24)));
-        int contentWidth = Math.min(desiredWidth, Math.max(minimumWidth, screenWidth - dp(24)));
-        FrameLayout.LayoutParams rootParams = new FrameLayout.LayoutParams(contentWidth,
-                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        scroll.addView(root, rootParams);
+        final int basePadX = dp(30);
+        final int padY = dp(24);
+        final int maxColumnWidth = dp(1320);
+        root.setPadding(basePadX, padY, basePadX, padY);
+        // Root always takes the REAL measured window width. The old code asked
+        // for a fixed contentWidth derived from DisplayMetrics; when the OEM
+        // granted a narrower task, that oversized/centered column was clipped
+        // and its buttons were outside the reachable window. Now only symmetric
+        // outer padding changes with the measured viewport; children stay MATCH_PARENT.
+        scroll.addView(root, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+        scroll.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            int actualWidth = right - left;
+            if (actualWidth <= 0) return;
+            int horizontal = ResponsiveLayout.outerPadding(actualWidth, basePadX, maxColumnWidth);
+            if (root.getPaddingLeft() != horizontal || root.getPaddingRight() != horizontal) {
+                root.setPadding(horizontal, root.getPaddingTop(), horizontal, root.getPaddingBottom());
+            }
+        });
 
         TextView title = text("ROBOPlay 极越01 · 更新中心", 40, COLOR_TEXT);
         title.setTypeface(null, Typeface.BOLD);
@@ -234,6 +243,11 @@ public final class JiYueUpdateActivity extends Activity {
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         root.addView(openButton, openParams);
         setContentView(scroll);
+        // Read real window/decor bounds once after the first measure pass so
+        // the diagnostics line reflects what the car granted, not what was requested.
+        scroll.post(() -> {
+            if (!isFinishing() && !isDestroyed()) refreshInstalled();
+        });
     }
 
     private TextView text(String value, int sp, int color) {
