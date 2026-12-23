@@ -1,0 +1,36 @@
+# aapt2 dump xmltree --file AndroidManifest.xml ROBOPlay-JiYue01-0.4.6-roboplay01.3.apk
+# key lines from the complete decoded tree: manifest-xmltree-roboplay01.3.txt
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="kmp.buquee.simo.permission.COMPANION" (Raw: "kmp.buquee.simo.permission.COMPANION")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.jidu.media.universe" (Raw: "com.jidu.media.universe")
+
+          E: service (line=227)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.roboplay.jiyue.SimoAdapterService" (Raw: "com.roboplay.jiyue.SimoAdapterService")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+              E: intent-filter (line=228)
+                  E: action (line=229)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="kmp.buquee.simo.companion.adapter.DISCOVER" (Raw: "kmp.buquee.simo.companion.adapter.DISCOVER")
+              E: meta-data (line=231)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="kmp.buquee.simo.companion.adapter.PROTOCOL" (Raw: "kmp.buquee.simo.companion.adapter.PROTOCOL")
+                A: http://schemas.android.com/apk/res/android:value(0x01010024)=1
+              E: meta-data (line=232)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="kmp.buquee.simo.companion.adapter.CAPABILITIES" (Raw: "kmp.buquee.simo.companion.adapter.CAPABILITIES")
+                A: http://schemas.android.com/apk/res/android:value(0x01010024)=0
+          E: activity (line=235)
+            A: http://schemas.android.com/apk/res/android:theme(0x01010000)=@0x0103022e
+            A: http://schemas.android.com/apk/res/android:label(0x01010001)="ROBOPlay 极越01 更新" (Raw: "ROBOPlay 极越01 更新")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.roboplay.jiyue.JiYueUpdateActivity" (Raw: "com.roboplay.jiyue.JiYueUpdateActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+            A: http://schemas.android.com/apk/res/android:configChanges(0x0101001f)=0x000005a0
+              E: intent-filter (line=236)
+                  E: action (line=237)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+                  E: category (line=238)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")
+          E: provider (line=241)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.roboplay.jiyue.JiYueUpdateProvider" (Raw: "com.roboplay.jiyue.JiYueUpdateProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.zkplay.zcar.roboplay-update" (Raw: "com.zkplay.zcar.roboplay-update")
+            A: http://schemas.android.com/apk/res/android:grantUriPermissions(0x0101001b)=true
+
+# playback.DISCOVER declarations: 0
+# FOREGROUND_SERVICE_MEDIA_PLAYBACK occurrences: 1 (pre-existing upstream uses-permission only; Simo adds no foreground service)

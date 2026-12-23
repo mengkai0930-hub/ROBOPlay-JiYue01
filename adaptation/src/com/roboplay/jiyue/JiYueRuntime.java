@@ -103,6 +103,14 @@ public final class JiYueRuntime {
      */
     public static void applyActivityWindow(Activity activity) {
         if (activity == null || activity.isFinishing()) return;
+        // A normal ROBOPlay launch is also an integration entry point: ensure the
+        // Adapter-only Simo client is registered. It is idempotent, runs its SDK
+        // work on a private worker, and never requests playback or audio focus.
+        try {
+            SimoAdapterService.ensureStarted(activity.getApplicationContext());
+        } catch (RuntimeException | LinkageError e) {
+            Log.w(TAG, "Simo adapter init unavailable: " + e.getClass().getSimpleName());
+        }
         try {
             DisplayShape shape = displayShape(activity);
             JiYueGeometry.Bounds bounds = JiYueGeometry.forDisplay(shape.width, shape.height);

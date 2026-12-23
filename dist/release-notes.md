@@ -1,24 +1,27 @@
-# ROBOPlay 极越01 0.4.6-roboplay01.2
+# ROBOPlay 极越01 0.4.6-roboplay01.3
 
-本版是收到首张极越 01 实车更新中心照片后的车机 UI 可读性修复。项目仍为 **ROBOPlay**，Android 包名仍 `com.zkplay.zcar`，继续使用同一把 RSA3072 独立发布密钥；versionCode `46003` 可由实车上的 `0.4.6-roboplay01.1 / 46002` 同签覆盖升级。
+本版按操作者本次提供的官方适配包 `小宇宙适配包.zip` 重新接线并构建。项目仍为 **ROBOPlay**，Android 包名仍 `com.zkplay.zcar`，继续使用同一把独立 RSA3072 密钥；versionCode `46004` 可由已装 `0.4.6-roboplay01.2 / 46003` 同签覆盖升级。仍基于操作者提供的 `ZkPlay 0.4.6.apk`，不是另一个上游，也不使用 DiPlay 的包名、签名或更新源。
 
-## 实车照片定位的问题
+## 本次实际改动
 
-- 实车照片显示更新中心已能打开，诊断为 `display-mode 6480x960`、请求窗口 `(2160,0,6480,960) 4320x960`、模式“极越01 第2、3屏”。照片只能证明界面在该次实车运行时打开并显示这些读数，**不等于已完成窗口位置/遮挡/Dock 的最终验收**。
-- 更新中心使用系统 Material Button 样式时，OEM 主题把按钮背景染为接近白色的浅条，按钮文字与背景对比不足，几乎看不清；同时单列布局铺满超宽画布，标题/正文偏小。
-- 这属于 UI 主题兼容与布局问题，不涉及 CarPlay 音视频/触控主链路，也不涉及更新包的 SHA/签名/versionCode 校验逻辑。
+- **小宇宙 SDK 制品改为本次附件中的官方 1.0.0**：`小宇宙适配包.zip` 的 SHA-256 为 `12bf6c866842585e9068f1f83d1c49785ef5a093a9bb01f9b9a53e91feda46f0`；包内 `SHA256SUMS` 两个条目均与本机实算一致。最终 APK 的 `classes3.dex` 只由 ROBOPlay 适配层 class 与包内唯一 `simo-companion-sdk-1.0.0.jar`（SHA-256 `dd65f3d7b2f30f5d8be7040a2016c39d219380f8bd2270abf81db8d65a62c5a9`）经 D8 生成；没有同时塞入 AAR，没有复制 AIDL/协议常量，也没有带入 1.2.1 才有的 `FullscreenController`、`TimedTextTrack` 等类。旧版 01.2 使用的 1.2.1 JAR 不再包含在本版产物中。
+- **把 Adapter 注册接到两个真实入口**：`SimoAdapterService` 仍是唯一的进程级客户端与导出的 `adapter.DISCOVER` 锚点；Host 冷拉起 Service 或用户正常打开 ROBOPlay 的顶层 Activity 时，都会调用幂等 `ensureStarted()`。此前仅依赖 Service 被创建，普通打开 Activity 不会主动注册。现在 `JiYueRuntime.applyActivityWindow()` 在生命周期转换时启动同一 worker，首次之后仅做一次静态判断，不接触解码、渲染、Surface、音频或逐帧路径。
+- **按 SDK 线程合同构造**：`HandlerThread`/串行 `Handler`、`AdapterClient` 构造、`connect()`、缓存读取和 Binder 事务都在 `roboplay-jiyue-simo` 后台 worker；主线程不读缓存、不发起 Binder。显式 `onStartCommand` 返回 `START_STICKY`，仅用于让 Host 能冷启动发现锚点。
+- **能力仍然如实为 0**：`PROTOCOL=1`、`CAPABILITIES=0`。只注册 Adapter 基础通道，不声明外观、明暗、透明度、诊断、生命周期、全屏、歌词、媒体播放或音频焦点；误收 lifecycle 回 `DENIED/unsupported_command`。SDK 的普通 `connect()` 不申请播放、不替换 ROBOPlay 原有视频/音频链路、不新增媒体会话或焦点竞争。小宇宙的播放/歌词/语音等联动在本版**未实现**，不虚报。
+- **主链路/更新/界面逻辑保持**：没有改 `zkplay-audio`、`zkplay-video`、`zkplay-vehicle` 原始模块字节，没有新增转解码、缩放、拷贝或逐帧日志；未改更新器的 SHA-256、同包名、同签名、versionCode 递增校验和手动触发约束；未改 01.2 的显式高对比配色与超宽屏布局。
 
-## 本版修复
+## 构建与主机校验
 
-- **完全显式配色，不继承 OEM Button tint**：先 `setBackgroundTintList(null)`，再用自绘 `GradientDrawable` 设置圆角、填充、描边与文字颜色。检查=琥珀底深色字，下载=亮青底深色字，安装=亮绿底深色字，返回=深灰蓝底浅色字；禁用态=深灰蓝底+细描边+浅灰字，再不可读的组合被排除。
-- **状态区**改为独立深蓝圆角卡片和青色描边，默认/成功/警告/错误文本颜色均在小样中校验 WCAG 对比度；重要操作按钮前景/背景至少 7:1，禁用按钮文字至少 4.5:1，正文至少 7:1，辅助说明至少 4.5:1（由 `RoboPalette` 与主机断言验证，不是声称相机测量）。
-- **超宽屏响应式布局**：内容列上限约 1320dp 并水平居中，车机上不再拉成整条宽屏；窄屏自动收缩。标题由 27sp 提升到 40sp，内容正文 22sp，状态 24sp，按钮 24sp 粗体并至少 70dp 高。
-- **操作区改三列一行**：检查更新 / 下载更新 / 安装更新并排，按权重等宽，版本较长时最多两行居中；返回 ROBOPlay 独立为深色中性按钮。字号/间距按 dp/sp 缩放，根布局保留纵向滚动，避免大字体或低高度车机截断按钮。
-- **功能不变**：仍是纯手动更新，只有点击才检查/下载/安装；仍只认公开仓库 `mengkai0930-hub/ROBOPlay-JiYue01`，无 Token 输入，不自动安装；更新哈希/包名/同签/versionCode递增校验不变。
+- 输入原 APK：11,805,050 字节，SHA-256 `9ae9f79e86cab9da87c4ef4f1d4181856f498d2a370c93015fe0014b2fbd0db4`，未改写桌面原文件。
+- `javac`（target 8，classpath 仅 Android 平台 stub + 这一个 SDK jar）退出 0；`d8 --release --min-api 24` 退出 0。`classes3.dex` 为 **126,992 字节**，SHA-256 `4e32320d3a7ca976c124da510a64dd8046e3978b74c5e5c15a3f974832687cf1`；DEX 类定义审计为 25 个适配/合成类 + 118 个小宇宙相关定义（含 D8 合成），与旧 DEX 定义零重叠，`classes.dex`/`classes2.dex` 中无 SDK/Companion 定义。
+- `apktool 2.11.1` 重建退出 0；`zipalign -p 4` 成功；`apksigner` 验签 v2=true、v3=true、1 signer；证书 SHA-256 `2cbef0513787e64a91335b560b11656430dbfccc1b6358a3b52d5b3b4b08ba7d`。`aapt2` 实测 `com.zkplay.zcar`、versionCode `46004`、versionName `0.4.6-roboplay01.3`、application-label `ROBOPlay`、架构 `arm64-v8a` + `armeabi-v7a`。
+- 二进制 Manifest 中可见导出的 `com.roboplay.jiyue.SimoAdapterService`、`adapter.DISCOVER`、`adapter.PROTOCOL=1`、`adapter.CAPABILITIES=0`、对 Host 包 `com.jidu.media.universe` 的可见性、`kmp.buquee.simo.permission.COMPANION` 兼容声明，以及 ROBOPlay 更新中心 Activity/私有只读 provider；没有声明 playback DISCOVER 或媒体前台 Service。
+- 主机纯逻辑断言 **36/36** 通过：24 项几何/更新安全/身份 + 12 项配色对比度回归。它们是 JVM 断言，不是 Android/Xposed/Robolectric 运行结果。
+- 本版 APK：**12,015,636 字节**，SHA-256 `36e5cef64639b21c4f1307b0af80f4cafe9c2239a16606b297cf0fb13df57d6a`。完整实测日志与限制见仓库 `verification/`。
 
-## 构建校验与未验证
+## 仍未实机验证（不作通过声明）
 
-- 主机断言扩展到 **36/36** 通过：原24项更新/几何/产品 + 12项配色对比度回归；javac/D8/apktool/apksigner v2+v3 均通过。DEX 从 156,596 B 增到 160,112 B；APK 12,044,507 B，SHA-256 `397159cf94899d00cf4e9c91df247c935be5ce6581e632e2e5c05d7184554f6a`。
-- 公开 Release 四附件匿名回下载校验以 `verification/public-release-download.json` 与 `SHA256SUMS.txt` 为准。
-- **新的配色/布局尚待实车照片或人工确认**：本环境没有 Android 设备/emulator，不能声称已在该极越屏幕上目视通过；请实车更新后再拍一张更新中心照片确认按钮文字清晰、三按钮并排完整、可滚动且未跑出允许区域。CarPlay 延迟、稳定、小宇宙和最终安装流程仍按原实车清单验收，本轮未改变、未宣称通过。
-- ZkPlay 上游完整源码未找到的限制不变；适配归档只含 ROBOPlay 源码/补丁/测试，上游署名保留。
+- 当前环境 `adb devices` 为空，无 Android 车机或 emulator。**本轮未在极越 01 实车、小宇宙 Host 或 iPhone 上运行过 46004**；不能声称 Host 已发现 ROBOPlay、Binder 已注册、窗口最终位置/无遮挡/触控通过、新 UI 配色已由实车照片确认、CarPlay 延迟明显优于 DiPlay，或车机内下载→校验→系统安装覆盖已实测。此前实车照片只与更早的 `roboplay01.1 / 46002` 有关，且暴露的 UI 问题催生了 01.2 修复，不能拿来替本版背书。
+- DEX/Manifest/签名/哈希与 JVM 断言是本地静态与主机层证据。要确认小宇宙联动，请在车机同时安装小宇宙与 ROBOPlay 后查看协作者/日志是否出现 Adapter-only 注册，并再验证实车窗口与延迟。
+- 更新清单只指向 `mengkai0930-hub/ROBOPlay-JiYue01` 的公开 Release；公开回下载哈希以该仓库 `verification/public-release-download.json` 为准，不等同车机上实际点按成功。
+- 公开渠道未定位到 ZkPlay 完整源码；本归档只包含 ROBOPlay 独立适配层、重建脚本/补丁、测试与文档，上游 GPL/AGPL 署名与义务保留。

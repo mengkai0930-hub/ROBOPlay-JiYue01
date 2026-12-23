@@ -1,0 +1,17 @@
+﻿Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ZkPlay JiYue 01 Community Build, OU=Independent Adaptation, O=Community, L=Local, ST=Local, C=CN
+Signer #1 certificate SHA-256 digest: 2cbef0513787e64a91335b560b11656430dbfccc1b6358a3b52d5b3b4b08ba7d
+Signer #1 certificate SHA-1 digest: b908c0a543c13dadbdf6001b20ebb6053f915adf
+Signer #1 certificate MD5 digest: 9b6b8a6dd9bb85736ff15174dce16938
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: f54a09a647b3c5d7b86cf7094015af59ca4d660103390b4b6999d163f12a6da3
+Signer #1 public key SHA-1 digest: fd628bea6fabbb9446356fa65a4f1dab620c8414
+Signer #1 public key MD5 digest: b6139d2cd7ccb20ab55bb677f837f672
