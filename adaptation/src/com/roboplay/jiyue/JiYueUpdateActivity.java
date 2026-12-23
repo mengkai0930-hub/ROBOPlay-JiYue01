@@ -5,14 +5,16 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
-import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -37,13 +39,29 @@ import java.util.concurrent.Executors;
  * activity occurs until the user explicitly taps Check, Download or Install.
  */
 public final class JiYueUpdateActivity extends Activity {
-    private static final int COLOR_BG = Color.rgb(11, 18, 29);
-    private static final int COLOR_TEXT = Color.rgb(238, 244, 252);
-    private static final int COLOR_MUTED = Color.rgb(164, 181, 202);
-    private static final int COLOR_ACCENT = Color.rgb(125, 211, 252);
-    private static final int COLOR_OK = Color.rgb(134, 239, 172);
-    private static final int COLOR_WARN = Color.rgb(253, 186, 116);
-    private static final int COLOR_ERR = Color.rgb(252, 165, 165);
+    // Explicit colors on purpose: an OEM car theme may tint android.widget.Button
+    // into a near-white bar with near-white text. The update centre must never
+    // inherit that unreadable combination.
+    private static final int COLOR_BG = RoboPalette.BG;
+    private static final int COLOR_TEXT = RoboPalette.TEXT;
+    private static final int COLOR_MUTED = RoboPalette.MUTED;
+    private static final int COLOR_ACCENT = RoboPalette.ACCENT;
+    private static final int COLOR_OK = RoboPalette.OK;
+    private static final int COLOR_WARN = RoboPalette.WARN;
+    private static final int COLOR_ERR = RoboPalette.ERR;
+    private static final int COLOR_STATUS_BG = RoboPalette.STATUS_BG;
+    private static final int COLOR_STATUS_STROKE = RoboPalette.STATUS_STROKE;
+    private static final int COLOR_CHECK_BG = RoboPalette.CHECK_BG;
+    private static final int COLOR_CHECK_FG = RoboPalette.CHECK_FG;
+    private static final int COLOR_DOWNLOAD_BG = RoboPalette.DOWNLOAD_BG;
+    private static final int COLOR_DOWNLOAD_FG = RoboPalette.DOWNLOAD_FG;
+    private static final int COLOR_INSTALL_BG = RoboPalette.INSTALL_BG;
+    private static final int COLOR_INSTALL_FG = RoboPalette.INSTALL_FG;
+    private static final int COLOR_NEUTRAL_BG = RoboPalette.NEUTRAL_BG;
+    private static final int COLOR_NEUTRAL_FG = RoboPalette.NEUTRAL_FG;
+    private static final int COLOR_DISABLED_BG = RoboPalette.DISABLED_BG;
+    private static final int COLOR_DISABLED_STROKE = RoboPalette.DISABLED_STROKE;
+    private static final int COLOR_DISABLED_TEXT = RoboPalette.DISABLED_TEXT;
     private static final int MAX_JSON_BYTES = 512 * 1024;
     private static final int MAX_SUMS_BYTES = 128 * 1024;
 
@@ -62,6 +80,16 @@ public final class JiYueUpdateActivity extends Activity {
     private volatile boolean busy;
     private String installedName = "?";
     private long installedCode;
+
+    private static final class ActionStyle {
+        final int enabledBackground;
+        final int enabledForeground;
+
+        ActionStyle(int enabledBackground, int enabledForeground) {
+            this.enabledBackground = enabledBackground;
+            this.enabledForeground = enabledForeground;
+        }
+    }
 
     private static final class UpdateInfo {
         final String versionName;
@@ -112,62 +140,99 @@ public final class JiYueUpdateActivity extends Activity {
     private void buildUi() {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
         scroll.setBackgroundColor(COLOR_BG);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(22);
-        root.setPadding(pad, pad, pad, pad);
-        scroll.addView(root, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        int padX = dp(30);
+        int padY = dp(24);
+        root.setPadding(padX, padY, padX, padY);
+        int screenWidth = getResources().getDisplayMetrics().widthPixels;
+        int desiredWidth = dp(1320);
+        int minimumWidth = Math.min(dp(320), Math.max(dp(240), screenWidth - dp(24)));
+        int contentWidth = Math.min(desiredWidth, Math.max(minimumWidth, screenWidth - dp(24)));
+        FrameLayout.LayoutParams rootParams = new FrameLayout.LayoutParams(contentWidth,
+                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        scroll.addView(root, rootParams);
 
-        TextView title = text("ROBOPlay 极越01 · 更新中心", 27, COLOR_TEXT);
-        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        TextView title = text("ROBOPlay 极越01 · 更新中心", 40, COLOR_TEXT);
+        title.setTypeface(null, Typeface.BOLD);
         root.addView(title);
-        root.addView(text("ROBOPlay　｜　com.zkplay.zcar　｜　仅手动操作　｜　公开 GitHub 源", 14, COLOR_MUTED));
-        addSpacer(root, 14);
-        root.addView(text("当前安装", 15, COLOR_ACCENT));
-        detailView = text("", 16, COLOR_TEXT);
+        root.addView(text("ROBOPlay　｜　com.zkplay.zcar　｜　仅手动操作　｜　公开 GitHub 源", 19, COLOR_MUTED));
+        addSpacer(root, 12);
+        TextView currentLabel = text("当前安装", 22, COLOR_ACCENT);
+        currentLabel.setTypeface(null, Typeface.BOLD);
+        root.addView(currentLabel);
+        detailView = text("", 22, COLOR_TEXT);
+        detailView.setLineSpacing(0f, 1.22f);
         detailView.setTextIsSelectable(true);
         root.addView(detailView);
-        addSpacer(root, 16);
+        addSpacer(root, 14);
 
-        statusView = text("", 17, COLOR_ACCENT);
+        statusView = text("", 24, COLOR_ACCENT);
+        statusView.setTypeface(null, Typeface.BOLD);
+        statusView.setLineSpacing(0f, 1.18f);
         statusView.setTextIsSelectable(true);
-        statusView.setPadding(dp(14), dp(13), dp(14), dp(13));
-        statusView.setBackgroundColor(Color.rgb(21, 38, 57));
+        statusView.setPadding(dp(20), dp(17), dp(20), dp(17));
+        GradientDrawable statusBackground = new GradientDrawable();
+        statusBackground.setShape(GradientDrawable.RECTANGLE);
+        statusBackground.setColor(COLOR_STATUS_BG);
+        statusBackground.setCornerRadius(dp(14));
+        statusBackground.setStroke(dp(2), COLOR_STATUS_STROKE);
+        statusView.setBackground(statusBackground);
         root.addView(statusView);
-        addSpacer(root, 16);
-
-        checkButton = button("检查更新");
-        checkButton.setOnClickListener(v -> startCheck());
-        root.addView(checkButton);
-        addSpacer(root, 10);
-
-        downloadButton = button("下载更新");
-        downloadButton.setEnabled(false);
-        downloadButton.setOnClickListener(v -> startDownload());
-        root.addView(downloadButton);
-        addSpacer(root, 10);
-
-        installButton = button("安装更新");
-        installButton.setEnabled(false);
-        installButton.setOnClickListener(v -> installVerified());
-        root.addView(installButton);
         addSpacer(root, 18);
 
-        TextView flow = text("手动流程：检查更新 → 下载更新 → SHA-256 校验 → 安装 → 在 Android 系统安装界面确认覆盖安装。\r\n\r\n"
-                + "校验规则：同包名、同签名证书、versionCode 必须高于已安装版本。校验失败不会向安装器交包。\r\n\r\n"
-                + "更新源：https://github.com/" + UpdaterCore.OWNER + "/" + UpdaterCore.REPO + "/releases\r\n\r\n"
-                + "原 ZkPlay 的上游在线更新入口已停用；ROBOPlay 不保存 GitHub Token，也不需要 GitHub 登录。", 14, COLOR_MUTED);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setBaselineAligned(false);
+        root.addView(actions, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        checkButton = actionButton("检查更新", COLOR_CHECK_BG, COLOR_CHECK_FG);
+        checkButton.setOnClickListener(v -> startCheck());
+        LinearLayout.LayoutParams checkParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        checkParams.rightMargin = dp(10);
+        actions.addView(checkButton, checkParams);
+
+        downloadButton = actionButton("下载更新", COLOR_DOWNLOAD_BG, COLOR_DOWNLOAD_FG);
+        downloadButton.setOnClickListener(v -> startDownload());
+        LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        downloadParams.leftMargin = dp(5);
+        downloadParams.rightMargin = dp(5);
+        actions.addView(downloadButton, downloadParams);
+
+        installButton = actionButton("安装更新", COLOR_INSTALL_BG, COLOR_INSTALL_FG);
+        installButton.setOnClickListener(v -> installVerified());
+        LinearLayout.LayoutParams installParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        installParams.leftMargin = dp(10);
+        actions.addView(installButton, installParams);
+        styleAction(checkButton, true);
+        styleAction(downloadButton, false);
+        styleAction(installButton, false);
+        addSpacer(root, 18);
+
+        TextView flow = text("手动流程：检查更新 → 下载更新 → 双重 SHA-256 校验 → 安装 → 系统确认\r\n"
+                + "校验规则：同包名、同签名证书、versionCode 严格递增；失败不交安装器。\r\n"
+                + "更新源：https://github.com/" + UpdaterCore.OWNER + "/" + UpdaterCore.REPO + "/releases\r\n"
+                + "原 ZkPlay 上游在线更新已停用；ROBOPlay 不保存 Token，也不需要 GitHub 登录。", 19, COLOR_MUTED);
+        flow.setLineSpacing(dp(3), 1.24f);
         flow.setTextIsSelectable(true);
         root.addView(flow);
         addSpacer(root, 16);
 
-        Button openButton = button("返回 ROBOPlay");
+        Button openButton = actionButton("返回 ROBOPlay", COLOR_NEUTRAL_BG, COLOR_NEUTRAL_FG);
         openButton.setOnClickListener(v -> {
             Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
             if (launch != null) startActivity(launch);
         });
-        root.addView(openButton);
+        styleAction(openButton, true);
+        LinearLayout.LayoutParams openParams = new LinearLayout.LayoutParams(dp(300),
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        root.addView(openButton, openParams);
         setContentView(scroll);
     }
 
@@ -180,15 +245,44 @@ public final class JiYueUpdateActivity extends Activity {
         return v;
     }
 
-    private Button button(String label) {
+    private Button actionButton(String label, int enabledBackground, int enabledForeground) {
         Button b = new Button(this);
+        b.setTag(new ActionStyle(enabledBackground, enabledForeground));
         b.setText(label);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        b.setTypeface(null, Typeface.BOLD);
         b.setAllCaps(false);
-        b.setSingleLine(true);
-        b.setMinimumHeight(dp(54));
-        b.setEnabled(true);
+        b.setSingleLine(false);
+        b.setMaxLines(2);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(12), dp(15), dp(12), dp(15));
+        b.setMinimumHeight(dp(70));
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setStateListAnimator(null);
         return b;
+    }
+
+    /** Draw every enabled/disabled state explicitly, bypassing OEM button tints. */
+    private void styleAction(Button button, boolean enabled) {
+        ActionStyle style = (ActionStyle) button.getTag();
+        GradientDrawable background = new GradientDrawable();
+        background.setShape(GradientDrawable.RECTANGLE);
+        background.setCornerRadius(dp(14));
+        if (enabled) {
+            background.setColor(style.enabledBackground);
+            background.setStroke(dp(2), RoboPalette.WHITE);
+            button.setTextColor(style.enabledForeground);
+        } else {
+            background.setColor(COLOR_DISABLED_BG);
+            background.setStroke(dp(1), COLOR_DISABLED_STROKE);
+            button.setTextColor(COLOR_DISABLED_TEXT);
+        }
+        button.setBackgroundTintList(null);
+        button.setBackground(background);
+        button.setEnabled(enabled);
+        button.setClickable(enabled);
+        button.setFocusable(enabled);
     }
 
     private static void addSpacer(LinearLayout parent, int dp) {
@@ -222,9 +316,9 @@ public final class JiYueUpdateActivity extends Activity {
 
     private void setBusy(boolean value) {
         busy = value;
-        checkButton.setEnabled(!value);
-        installButton.setEnabled(!value && verifiedApk != null && verifiedApk.isFile());
-        downloadButton.setEnabled(!value && pending != null && verifiedApk == null);
+        styleAction(checkButton, !value);
+        styleAction(downloadButton, !value && pending != null && verifiedApk == null);
+        styleAction(installButton, !value && verifiedApk != null && verifiedApk.isFile());
     }
 
     private void startCheck() {

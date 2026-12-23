@@ -2,14 +2,14 @@
     "schemaVersion":  1,
     "product":  "ROBOPlay",
     "packageName":  "com.zkplay.zcar",
-    "versionName":  "0.4.6-roboplay01.1",
-    "versionCode":  46002,
-    "apkName":  "ROBOPlay-JiYue01-0.4.6-roboplay01.1.apk",
+    "versionName":  "0.4.6-roboplay01.2",
+    "versionCode":  46003,
+    "apkName":  "ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk",
     "apkSize":  12044507,
-    "apkSha256":  "5ab8e73f52e59a9ee8c6d9f88a057087887e775e5ffcef700f0460db411bccb6",
+    "apkSha256":  "397159cf94899d00cf4e9c91df247c935be5ce6581e632e2e5c05d7184554f6a",
     "sha256SumsName":  "SHA256SUMS.txt",
     "sourceRepository":  "mengkai0930-hub/ROBOPlay-JiYue01",
     "channel":  "stable",
     "upstreamBaseline":  "ZkPlay 0.4.6 (1307) com.zkplay.zcar",
-    "notes":  "ROBOPlay renamed build. SAFE manual update only; package + signer + strictly increasing versionCode are enforced."
+    "notes":  "ROBOPlay car-UI contrast fix: explicit button colors and centered wide-screen layout. SAFE manual update only."
 }

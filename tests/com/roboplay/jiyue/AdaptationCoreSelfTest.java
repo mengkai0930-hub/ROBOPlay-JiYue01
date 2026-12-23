@@ -35,15 +35,30 @@ public final class AdaptationCoreSelfTest {
         check(h.equals(UpdaterCore.listedSha256(sums, "ROBOPlay-JiYue01.apk")), "SHA256SUMS exact-name lookup with binary marker");
         check(UpdaterCore.listedSha256(sums, "ROBOPlay-JiYue01-other.apk") == null, "suffix asset name cannot reuse checksum");
         check(UpdaterCore.listedSha256("garbage", "a.apk") == null, "malformed sums rejected");
-        check(UpdaterCore.isSafeApkName("ROBOPlay-JiYue01-0.4.6-roboplay01.1.apk"), "safe APK name accepted");
+        check(UpdaterCore.isSafeApkName("ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk"), "safe APK name accepted");
         check(!UpdaterCore.isSafeApkName("../evil.apk") && !UpdaterCore.isSafeApkName("a/b.apk") && !UpdaterCore.isSafeApkName("a.apk.exe"), "path traversal/extension tricks rejected");
-        check(!UpdaterCore.isUpdate(46001, 46001) && UpdaterCore.isUpdate(46002, 46001), "versionCode must strictly increase");
-        String base = UpdaterCore.WEB_ROOT + "/releases/download/v0.4.6-roboplay01.1/";
-        check(UpdaterCore.isAllowedAssetUrl(base + "ROBOPlay-JiYue01-0.4.6-roboplay01.1.apk", "ROBOPlay-JiYue01-0.4.6-roboplay01.1.apk"), "own-release asset URL accepted");
+        check(!UpdaterCore.isUpdate(46002, 46002) && UpdaterCore.isUpdate(46003, 46002), "versionCode must strictly increase");
+        String base = UpdaterCore.WEB_ROOT + "/releases/download/v0.4.6-roboplay01.2/";
+        check(UpdaterCore.isAllowedAssetUrl(base + "ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk", "ROBOPlay-JiYue01-0.4.6-roboplay01.2.apk"), "own-release asset URL accepted");
         check(!UpdaterCore.isAllowedAssetUrl("https://github.com/mengkai0930-hub/DiPlay-JiYue01/releases/download/v/a.apk", "a.apk"), "DiPlay release URL rejected");
         check(!UpdaterCore.isAllowedAssetUrl("https://github.com/mengkai0930-hub/ZkPlay-JiYue01/releases/download/v/a.apk", "a.apk"), "old ZkPlay repo is not ROBOPlay update source");
         check("ROBOPlay".equals(UpdaterCore.PRODUCT), "renamed product identity");
         check(!UpdaterCore.isAllowedAssetUrl(base + "evil.apk", "good.apk"), "asset name/manifest mismatch rejected");
+
+        // Car-photo regression: OEM tint made themed buttons near-white on white.
+        // All updater colors are explicit and checked independently of Android.
+        check(RoboPalette.contrast(RoboPalette.TEXT, RoboPalette.BG) >= 7.0, "body text contrast >= WCAG AAA");
+        check(RoboPalette.contrast(RoboPalette.MUTED, RoboPalette.BG) >= 4.5, "secondary/footer text contrast >= 4.5:1");
+        check(RoboPalette.contrast(RoboPalette.CHECK_FG, RoboPalette.CHECK_BG) >= 7.0, "check button dark-on-amber contrast >= 7:1");
+        check(RoboPalette.contrast(RoboPalette.DOWNLOAD_FG, RoboPalette.DOWNLOAD_BG) >= 7.0, "download button dark-on-cyan contrast >= 7:1");
+        check(RoboPalette.contrast(RoboPalette.INSTALL_FG, RoboPalette.INSTALL_BG) >= 7.0, "install button dark-on-green contrast >= 7:1");
+        check(RoboPalette.contrast(RoboPalette.NEUTRAL_FG, RoboPalette.NEUTRAL_BG) >= 7.0, "neutral return button contrast >= 7:1");
+        check(RoboPalette.contrast(RoboPalette.DISABLED_TEXT, RoboPalette.DISABLED_BG) >= 4.5, "disabled button label still readable >= 4.5:1");
+        check(RoboPalette.contrast(RoboPalette.ACCENT, RoboPalette.STATUS_BG) >= 4.5, "default status text readable");
+        check(RoboPalette.contrast(RoboPalette.OK, RoboPalette.STATUS_BG) >= 4.5, "success status text readable");
+        check(RoboPalette.contrast(RoboPalette.WARN, RoboPalette.STATUS_BG) >= 7.0, "warning status text readable");
+        check(RoboPalette.contrast(RoboPalette.ERR, RoboPalette.STATUS_BG) >= 4.5, "error status text readable");
+        check(Math.abs(RoboPalette.contrast(RoboPalette.TEXT, RoboPalette.BG) - RoboPalette.contrast(RoboPalette.BG, RoboPalette.TEXT)) < 1e-9, "contrast ratio order independent");
         System.out.println("ALL PASS: " + passed + " assertions, 0 failures");
     }
 }
