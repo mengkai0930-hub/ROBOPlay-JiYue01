@@ -26,7 +26,8 @@
 | SDK | min 24 / target 37 / compile 37 |
 | ROBOPlay GitHub | <https://github.com/mengkai0930-hub/ROBOPlay-JiYue01> |
 | ROBOPlay Release | <https://github.com/mengkai0930-hub/ROBOPlay-JiYue01/releases/tag/v0.4.6-roboplay01.1> |
-| 前一版（仅历史/迁移） | <https://github.com/mengkai0930-hub/ZkPlay-JiYue01/releases/tag/v0.4.6-jiyue01.1> |
+| 前一版仓库（仅历史/迁移镜像） | <https://github.com/mengkai0930-hub/ZkPlay-JiYue01>；旧版46001可从该仓库更新到同签46002 ROBOPlay，之后自动使用新仓库 |
+| 公开回下载 | 匿名 HTTP200；四附件 `uploaded`、`matches=true`，APK/清单/源码哈希全部相等，详见 JSON |
 
 最终 Release 的公开匿名回下载结果以本仓库 `verification/public-release-download.json`、GitHub Release digest 与最终交付回复为准；APK、`SHA256SUMS.txt`、`update-manifest.json`、源码归档均须匹配。
 
